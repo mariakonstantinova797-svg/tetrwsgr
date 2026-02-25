@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAT CAT — Броня для котов</title>
+<meta name="description" content="Тактическая экипировка премиум-класса для защиты пушистого ниндзя от пылесосов и собак">
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Bangers&family=Exo+2:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFE600;
+    --black: #0A0A0A;
+    --orange: #FF6B00;
+    --red: #FF1744;
+    --gray: #111111;
+    --light: #F5F5F5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--black);
+    color: var(--light);
+    font-family: 'Exo 2', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--yellow); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,230,0,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,230,0,0.035) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 25s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes gridMove {
+    from { background-position: 0 0; }
+    to   { background-position: 0 60px; }
+  }
+
+  .hero::after {
+    content: '🐱';
+    position: absolute;
+    font-size: 420px;
+    opacity: 0.03;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: ghostPulse 5s ease-in-out infinite;
+  }
+  @keyframes ghostPulse {
+    0%,100% { transform: translate(-50%,-50%) scale(1);    opacity: 0.03; }
+    50%      { transform: translate(-50%,-50%) scale(1.04); opacity: 0.055; }
+  }
+
+  .hero > * { position: relative; z-index: 1; }
+
+  .site-badge {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Bangers', cursive;
+    font-size: 13px;
+    letter-spacing: 3px;
+    padding: 6px 22px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+    animation: fadeDown .6s ease both;
+  }
+
+  .site-desc-top {
+    font-size: clamp(12px, 1.8vw, 15px);
+    letter-spacing: 2px;
+    color: rgba(255,230,0,0.55);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeDown .7s ease .05s both;
+  }
+
+  .logo {
+    font-family: 'Black Ops One', cursive;
+    font-size: clamp(72px, 14vw, 170px);
+    line-height: 0.92;
+    letter-spacing: -2px;
+    animation: fadeDown .8s ease .1s both;
+  }
+  .logo .bat {
+    color: var(--yellow);
+    text-shadow: 0 0 40px rgba(255,230,0,.45), 4px 4px 0 var(--orange);
+  }
+  .logo .man {
+    color: var(--orange);
+    font-size: .65em;
+    vertical-align: super;
+    text-decoration: line-through;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 5px;
+    opacity: .8;
+    animation: flicker 4s infinite 3s;
+  }
+  .logo .cat { color: #fff; text-shadow: 3px 3px 0 #333; }
+
+  @keyframes flicker {
+    0%,96%,100% { opacity:.8; }
+    97%  { opacity:.15; }
+    98%  { opacity:.8; }
+    99%  { opacity:.1; }
+  }
+
+  .tagline {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(18px, 3.5vw, 38px);
+    letter-spacing: 6px;
+    color: var(--yellow);
+    margin-top: 12px;
+    animation: fadeDown .8s ease .2s both;
+  }
+
+  .hero-desc {
+    max-width: 580px;
+    margin: 28px auto;
+    font-size: 17px;
+    color: #aaa;
+    line-height: 1.75;
+    animation: fadeDown .8s ease .3s both;
+  }
+  .hero-desc strong { color: var(--yellow); }
+
+  .cta-btn {
+    display: inline-block;
+    font-family: 'Bangers', cursive;
+    font-size: 26px;
+    letter-spacing: 4px;
+    color: var(--black);
+    background: var(--yellow);
+    padding: 16px 56px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background .2s, color .2s, transform .2s;
+    animation: fadeDown .8s ease .4s both;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+    transition: left .4s;
+  }
+  .cta-btn:hover::after { left: 100%; }
+  .cta-btn:hover { background: var(--orange); color: #fff; transform: scale(1.04); }
+
+  @keyframes fadeDown {
+    from { opacity:0; transform: translateY(-24px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ─── PRODUCTS ─── */
+  .products {
+    background: #0e0e0e;
+    padding: 90px 20px;
+  }
+
+  .section-title {
+    font-family: 'Black Ops One', cursive;
+    font-size: clamp(32px, 5.5vw, 64px);
+    text-align: center;
+    color: var(--yellow);
+    margin-bottom: 0;
+  }
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 80px; height: 4px;
+    background: var(--red);
+    margin: 12px auto 0;
+    border-radius: 2px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1080px;
+    margin: 60px auto 0;
+  }
+
+  .card {
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 6px;
+    padding: 28px 24px;
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+  }
+  .card:hover { transform: translateY(-6px); }
+
+  .card-ancient { border-top: 3px solid #D4A96A; }
+  .card-modern  { border-top: 3px solid var(--red); }
+  .card-future  { border-top: 3px solid #00E5FF; }
+
+  .card-ancient:hover { border-color: rgba(212,169,106,.55); box-shadow: 0 14px 40px rgba(212,169,106,.1); }
+  .card-modern:hover  { border-color: rgba(255,23,68,.45);   box-shadow: 0 14px 40px rgba(255,23,68,.1); }
+  .card-future:hover  { border-color: rgba(0,229,255,.45);   box-shadow: 0 14px 40px rgba(0,229,255,.1); }
+
+  .card-era-badge {
+    display: inline-block;
+    font-family: 'Bangers', cursive;
+    font-size: 12px;
+    letter-spacing: 3px;
+    padding: 3px 12px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+    border: 1px solid;
+  }
+  .card-ancient .card-era-badge { background: rgba(139,90,43,.25); color: #D4A96A; border-color: rgba(212,169,106,.4); }
+  .card-modern  .card-era-badge { background: rgba(255,23,68,.15);  color: #FF6B6B; border-color: rgba(255,23,68,.4); }
+  .card-future  .card-era-badge { background: rgba(0,200,255,.1);   color: #00E5FF; border-color: rgba(0,229,255,.35); }
+
+  /* photo frame */
+  .photo-frame {
+    position: relative;
+    width: 100%;
+    height: 130px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .photo-frame-ancient { background: rgba(139,90,43,.06); border: 1px solid rgba(212,169,106,.2); }
+  .photo-frame-modern  { background: rgba(255,23,68,.05);  border: 1px solid rgba(255,23,68,.2); }
+  .photo-frame-future  { background: rgba(0,229,255,.04);  border: 1px solid rgba(0,229,255,.2); animation: framePulse 3s ease-in-out infinite; }
+
+  @keyframes framePulse {
+    0%,100% { border-color: rgba(0,229,255,.2); }
+    50%      { border-color: rgba(0,229,255,.5); box-shadow: inset 0 0 20px rgba(0,229,255,.05); }
+  }
+
+  .pc { position: absolute; width: 14px; height: 14px; }
+  .pc.tl { top:7px;    left:7px;   border-top:2px solid; border-left:2px solid; }
+  .pc.tr { top:7px;    right:7px;  border-top:2px solid; border-right:2px solid; }
+  .pc.bl { bottom:7px; left:7px;   border-bottom:2px solid; border-left:2px solid; }
+  .pc.br { bottom:7px; right:7px;  border-bottom:2px solid; border-right:2px solid; }
+  .card-ancient .pc { border-color: #D4A96A; }
+  .card-modern  .pc { border-color: var(--red); }
+  .card-future  .pc { border-color: #00E5FF; }
+
+  .photo-label {
+    font-family: 'Bangers', cursive;
+    font-size: 20px;
+    letter-spacing: 4px;
+    opacity: .18;
+    position: relative; z-index: 1;
+  }
+  .card-ancient .photo-label { color: #D4A96A; }
+  .card-modern  .photo-label { color: var(--red); }
+  .card-future  .photo-label { color: #00E5FF; }
+
+  .photo-scan {
+    position: absolute; top:0; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, transparent, rgba(255,23,68,.7), transparent);
+    animation: scanLine 2.8s ease-in-out infinite;
+  }
+  @keyframes scanLine {
+    0%   { top:0;    opacity:0; }
+    8%   { opacity:1; }
+    92%  { opacity:1; }
+    100% { top:100%; opacity:0; }
+  }
+
+  .photo-holo {
+    position: absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(0,229,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,.05) 1px, transparent 1px);
+    background-size: 18px 18px;
+    animation: holoShift 4s linear infinite;
+  }
+  @keyframes holoShift {
+    from { background-position: 0 0; }
+    to   { background-position: 18px 18px; }
+  }
+
+  .photo-cross {
+    position: absolute; inset: 14px;
+    border: 1px solid rgba(212,169,106,.12);
+  }
+  .photo-cross::before, .photo-cross::after {
+    content: '';
+    position: absolute;
+    background: rgba(212,169,106,.15);
+  }
+  .photo-cross::before { top:50%; left:0; right:0; height:1px; }
+  .photo-cross::after  { left:50%; top:0; bottom:0; width:1px; }
+
+  .card-name {
+    font-family: 'Bangers', cursive;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--yellow);
+    margin-bottom: 4px;
+  }
+  .card-ancient .card-name { color: #D4A96A; }
+  .card-future  .card-name { color: #00E5FF; text-shadow: 0 0 16px rgba(0,229,255,.4); }
+
+  .card-subtitle {
+    font-size: 12px;
+    color: #555;
+    letter-spacing: 1px;
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+
+  .card-specs { list-style: none; border-top: 1px solid rgba(255,255,255,.07); padding-top: 14px; margin-top: 14px; }
+  .card-specs li { font-size: 13px; color: #888; padding: 4px 0; }
+
+  .card-price {
+    margin-top: 18px;
+    font-family: 'Black Ops One', cursive;
+    font-size: 20px;
+    color: var(--orange);
+  }
+
+  .card-badge {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'Bangers', cursive;
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding: 3px 12px;
+    border-radius: 2px;
+  }
+  .card-badge.best     { background: var(--red); color: #fff; }
+  .card-badge.preorder { background: rgba(0,229,255,.12); color: #00E5FF; border: 1px solid rgba(0,229,255,.4); animation: cyanGlow 2.5s ease-in-out infinite; }
+  @keyframes cyanGlow {
+    0%,100% { box-shadow: none; }
+    50%      { box-shadow: 0 0 14px rgba(0,229,255,.35); }
+  }
+
+  /* ─── WHY ─── */
+  .why { background: #0a0a0a; padding: 90px 20px; }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 28px;
+    max-width: 1080px;
+    margin: 60px auto 0;
+  }
+
+  .feat {
+    text-align: center;
+    padding: 32px 20px;
+    border: 1px solid rgba(255,230,0,.1);
+    border-top: 3px solid rgba(255,230,0,.4);
+    border-radius: 4px;
+    transition: border-color .3s, background .3s;
+  }
+  .feat:hover { border-color: rgba(255,230,0,.5); background: rgba(255,230,0,.03); }
+
+  .feat-icon  { font-size: 44px; display: block; margin-bottom: 14px; }
+  .feat-title { font-family: 'Bangers', cursive; font-size: 20px; letter-spacing: 2px; color: var(--yellow); margin-bottom: 10px; }
+  .feat-text  { font-size: 14px; color: #777; line-height: 1.6; }
+
+  /* ─── STATS ─── */
+  .stats { background: var(--red); padding: 60px 20px; }
+
+  .stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 60px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .stat { text-align: center; }
+  .stat-num   { font-family: 'Black Ops One', cursive; font-size: 68px; color: #fff; line-height: 1; }
+  .stat-label { font-family: 'Bangers', cursive; font-size: 16px; letter-spacing: 4px; color: rgba(255,255,255,.65); margin-top: 6px; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testi { background: #0e0e0e; padding: 90px 20px; }
+
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 60px auto 0;
+  }
+
+  .quote {
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.08);
+    border-left: 4px solid var(--yellow);
+    border-radius: 4px;
+    padding: 32px 26px;
+    position: relative;
+    transition: transform .3s;
+  }
+  .quote:hover { transform: translateX(6px); }
+  .quote::before {
+    content: '"';
+    font-family: 'Bangers', cursive;
+    font-size: 90px;
+    color: rgba(255,230,0,.1);
+    position: absolute;
+    top: -8px; right: 18px;
+    line-height: 1;
+  }
+
+  .quote-text   { font-size: 15px; line-height: 1.75; color: #bbb; margin-bottom: 18px; }
+  .quote-author { font-family: 'Bangers', cursive; font-size: 17px; letter-spacing: 2px; color: var(--yellow); }
+  .quote-role   { font-size: 12px; color: #555; margin-top: 3px; }
+
+  /* ─── CONTACT ─── */
+  .contact { background: var(--yellow); padding: 90px 20px; text-align: center; }
+  .contact .section-title { color: var(--black); }
+  .contact .section-title::after { background: var(--black); }
+
+  .contact-info { margin: 40px auto; max-width: 560px; }
+  .contact-item {
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; margin: 18px 0;
+    font-size: 19px; font-weight: 700; color: var(--black);
+  }
+  .ci { font-size: 28px; }
+
+  .contact-form { max-width: 480px; margin: 40px auto 0; }
+
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    background: #fff;
+    border: 2px solid rgba(0,0,0,.15);
+    border-radius: 3px;
+    color: #111;
+    padding: 14px 18px;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 15px;
+    margin-bottom: 14px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--black); }
+  .contact-form textarea { height: 110px; resize: none; }
+
+  .submit-btn {
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    letter-spacing: 4px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 16px 56px;
+    border-radius: 3px;
+    cursor: crosshair;
+    transition: background .2s, transform .2s;
+  }
+  .submit-btn:hover { background: var(--black); transform: scale(1.04); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    padding: 50px 20px;
+    text-align: center;
+    border-top: 3px solid var(--yellow);
+  }
+
+  .footer-logo {
+    font-family: 'Black Ops One', cursive;
+    font-size: 42px;
+    color: var(--yellow);
+    margin-bottom: 8px;
+  }
+  .fman {
+    color: var(--orange);
+    text-decoration: line-through;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 4px;
+    font-size: .6em;
+    vertical-align: super;
+  }
+
+  .footer-industries {
+    font-family: 'Bangers', cursive;
+    font-size: 26px;
+    letter-spacing: 10px;
+    color: rgba(255,230,0,.2);
+    margin-bottom: 20px;
+  }
+
+  footer p { color: #444; font-size: 13px; margin-top: 6px; }
+  footer strong { color: var(--yellow); }
+
+  /* ─── SCROLL ANIM ─── */
+  .ani {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .ani.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="site-badge">⚔️ ТАКТИЧЕСКОЕ СНАРЯЖЕНИЕ ДЛЯ КОТОВ ⚔️</div>
+  <div class="site-desc-top">Тактическая экипировка премиум-класса для защиты пушистого ниндзя от пылесосов и собак</div>
+  <div class="logo">
+    <span class="bat">BAT</span><span class="man">MAN</span> <span class="cat">CAT</span>
+  </div>
+  <div class="tagline">БРОНЯ. ЗАЩИТА. МЯУ.</div>
+  <p class="hero-desc">
+    Первый в мире концерн тактической брони для котов.<br>
+    <strong>Потому что каждый кот — настоящий воин.</strong><br>
+    Профессиональная защита от диванных угроз, пылесосов и собак.
+  </p>
+  <a href="#products" class="cta-btn">ВООРУЖИТЬ КОТА</a>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <h2 class="section-title ani">ЛИНЕЙКА БРОНИ</h2>
+  <div class="cards">
+
+    <div class="card card-ancient ani">
+      <div class="card-era-badge">⚔️ ДРЕВНЯЯ ЭРА</div>
+      <div class="photo-frame photo-frame-ancient">
+        <div class="pc tl"></div><div class="pc tr"></div>
+        <div class="pc bl"></div><div class="pc br"></div>
+        <div class="photo-cross"></div>
+        <span class="photo-label">IRON PAWS</span>
+      </div>
+      <div class="card-name">IRON PAWS</div>
+      <div class="card-subtitle">Рыцарская броня котов — XII век</div>
+      <ul class="card-specs">
+        <li>🛡️ Сталь + кольчуга</li>
+        <li>🔥 Огнестойкость: до камина</li>
+        <li>⚖️ Вес: 2.1 кг (брутально)</li>
+      </ul>
+      <div class="card-price">ОТ 7 900 ₽</div>
+    </div>
+
+    <div class="card card-modern ani">
+      <div class="card-era-badge">🎯 СЕЙЧАС</div>
+      <div class="photo-frame photo-frame-modern">
+        <div class="pc tl"></div><div class="pc tr"></div>
+        <div class="pc bl"></div><div class="pc br"></div>
+        <div class="photo-scan"></div>
+        <span class="photo-label">PURR-FORCE X</span>
+      </div>
+      <div class="card-name">PURR-FORCE X</div>
+      <div class="card-subtitle">Тактическая броня — наши дни</div>
+      <ul class="card-specs">
+        <li>🔬 Кевлар + карбон</li>
+        <li>📡 GPS + ночное видение</li>
+        <li>💨 Анти-пылесос: ДА</li>
+      </ul>
+      <div class="card-price">ОТ 14 900 ₽</div>
+      <span class="card-badge best">★ ХИТ ПРОДАЖ</span>
+    </div>
+
+    <div class="card card-future ani">
+      <div class="card-era-badge">🚀 БУДУЩЕЕ</div>
+      <div class="photo-frame photo-frame-future">
+        <div class="pc tl"></div><div class="pc tr"></div>
+        <div class="pc bl"></div><div class="pc br"></div>
+        <div class="photo-holo"></div>
+        <span class="photo-label">NEO MEOW 3000</span>
+      </div>
+      <div class="card-name">NEO MEOW 3000</div>
+      <div class="card-subtitle">Экзоброня — 2084 год</div>
+      <ul class="card-specs">
+        <li>⚡ Плазменный щит</li>
+        <li>🧬 Нано-регенерация шерсти</li>
+        <li>🌀 Телепорт: радиус 50м</li>
+      </ul>
+      <div class="card-price">ОТ 99 900 ₽</div>
+      <span class="card-badge preorder">ПРЕДЗАКАЗ 2084</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <h2 class="section-title ani">ПОЧЕМУ BAT CAT?</h2>
+  <div class="features">
+    <div class="feat ani">
+      <span class="feat-icon">🔬</span>
+      <div class="feat-title">NANO-ЗАЩИТА</div>
+      <p class="feat-text">Нанотехнологии делают броню легче пуха, но прочнее стали. Одобрено 9 из 9 жизней.</p>
+    </div>
+    <div class="feat ani">
+      <span class="feat-icon">💨</span>
+      <div class="feat-title">ПУРР-ВЕНТИЛЯЦИЯ</div>
+      <p class="feat-text">Запатентованная система охлаждения не мешает мурчанию и шерстяному покрову.</p>
+    </div>
+    <div class="feat ani">
+      <span class="feat-icon">⚡</span>
+      <div class="feat-title">БЫСТРЫЙ СКИНЬ</div>
+      <p class="feat-text">Экстренное снятие за 0.3 секунды — на случай если кот передумал быть бронированным.</p>
+    </div>
+    <div class="feat ani">
+      <span class="feat-icon">🏆</span>
+      <div class="feat-title">ТОП РЕЙТИНГ</div>
+      <p class="feat-text">9.9/10 среди котов, которые не убежали при примерке.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat ani"><div class="stat-num">1337</div><div class="stat-label">КОТОВ ВООРУЖЕНО</div></div>
+    <div class="stat ani"><div class="stat-num">9/9</div><div class="stat-label">ЖИЗНЕЙ СПАСЕНО</div></div>
+    <div class="stat ani"><div class="stat-num">0</div><div class="stat-label">ПОРАЖЕНИЙ ОТ ПСОВ</div></div>
+    <div class="stat ani"><div class="stat-num">∞</div><div class="stat-label">МЯУ В СЕКУНДУ</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <h2 class="section-title ani">ЧТО ГОВОРЯТ КОТЫ</h2>
+  <div class="quotes">
+    <div class="quote ani">
+      <p class="quote-text">Мой кот Барсик теперь выходит на улицу только в PURR-FORCE. Соседская овчарка его больше не трогает. Просто убегает.</p>
+      <div class="quote-author">ХОЗЯЙКА БАРСИКА</div>
+      <div class="quote-role">Москва, владелец боевого кота</div>
+    </div>
+    <div class="quote ani">
+      <p class="quote-text">Мяу. МЯЯЯУ. Мяу мяу мяу. (Переводчик: «Лучшая броня в галактике. Рекомендую.»)</p>
+      <div class="quote-author">КОТ СТЕПАН</div>
+      <div class="quote-role">Генерал котовых войск, ветеран дивана</div>
+    </div>
+    <div class="quote ani">
+      <p class="quote-text">Заказала STEALTH MEOW. Кот пропал на 3 дня. Потом нашлась банка тунца пустая. Маскировка работает.</p>
+      <div class="quote-author">МАРИНА Г.</div>
+      <div class="quote-role">СПб, потерявшая кота и тунца</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <h2 class="section-title ani">ВООРУЖИТЬ КОТА</h2>
+  <div class="contact-info ani">
+    <div class="contact-item"><span class="ci">📞</span><span>+7 (800) CAT-ARMOR</span></div>
+    <div class="contact-item"><span class="ci">✉️</span><span>meow@batcat-armor.ru</span></div>
+    <div class="contact-item"><span class="ci">📍</span><span>Москва, Котовая ул., д.1, офис 9</span></div>
+  </div>
+  <form class="contact-form ani" onsubmit="return handleSubmit(event)">
+    <input type="text" placeholder="Имя хозяина (и имя кота!)" required>
+    <input type="email" placeholder="Email для связи" required>
+    <textarea placeholder="Опишите кота: порода, характер, число врагов..."></textarea>
+    <button type="submit" class="submit-btn">ОТПРАВИТЬ В ШТАБ</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BAT<span class="fman">MAN</span> CAT</div>
+  <div class="footer-industries">BAT CAT INDUSTRIES</div>
+  <p>© 2024 BAT CAT INDUSTRIES — <strong>Броня для тех, кто мурчит и побеждает</strong></p>
+  <p>Все коты прошли добровольную примерку. Ни один хвост не пострадал.</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('show'), i * 90);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.ani').forEach(el => obs.observe(el));
+
+  document.querySelector('.cta-btn').addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector('#products').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.submit-btn');
+    btn.textContent = '⚔️ КОТА ПРИНЯТО!';
+    btn.style.background = '#111';
+    setTimeout(() => {
+      btn.textContent = 'ОТПРАВИТЬ В ШТАБ';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+    return false;
+  }
+</script>
+</body>
+</html>
